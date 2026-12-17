@@ -1,142 +1,654 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Términos y Condiciones del Sorteo Navideño - CDA</title>
+    <title>Términos y Condiciones · Sorteo Navideño 2026 — CDA</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Nunito - bonita y legible -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    keyframes: {
+                        floaty: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(8deg)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    animation: {
+                        floaty: 'floaty 7s ease-in-out infinite',
+                        fadeUp: 'fadeUp .6s ease-out both',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Google Fonts: Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: 'Nunito', sans-serif;
-            background: linear-gradient(to bottom, #fefce8, #f0fdf4);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(144, 238, 144, 0.15) 0%, transparent 20%),
-                radial-gradient(circle at 90% 80%, rgba(255, 99, 71, 0.15) 0%, transparent 20%);
-        }
-        p, li {
-            font-size: 1rem; /* Tamaño cómodo y no exagerado */
-            line-height: 1.8;
-        }
-        @media (max-width: 640px) {
-            p, li {
-                font-size: 1.05rem; /* Ligeramente más grande en móvil para fácil lectura */
-            }
-            h2 {
-                font-size: 1.6rem;
-            }
-        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; }
+        .text-balance { text-wrap: balance; }
     </style>
 </head>
-<body class="min-h-screen text-gray-800">
-    <header class="bg-gradient-to-r from-red-700 via-red-600 to-green-700 text-white py-16 shadow-2xl">
-        <div class="container mx-auto px-6 text-center">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 flex items-center justify-center gap-4">
-                <span class="text-5xl">🎄</span>
-                Términos y Condiciones del Sorteo Navideño
-                <span class="text-5xl">🎅</span>
-            </h1>
-            <p class="text-xl md:text-2xl font-semibold">Central de Abastos (CDA)</p>
+
+<body class="min-h-screen bg-[#fafaf7] text-slate-800 antialiased selection:bg-green-200 selection:text-green-900">
+
+    <!-- Fondo decorativo -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -left-24 -top-32 h-96 w-96 rounded-full bg-red-300/30 blur-3xl"></div>
+        <div class="absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-green-300/30 blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl"></div>
+    </div>
+
+    <!-- ===================== NAV ===================== -->
+    <header class="sticky top-0 z-40 border-b border-white/50 bg-white/70 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <a href="#top" class="flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                    </svg>
+                </span>
+                <span class="leading-tight">
+                    <span class="block text-sm font-extrabold tracking-tight text-slate-900">CDA</span>
+                    <span class="block text-[11px] font-semibold text-slate-500">Sorteo Navideño</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center gap-1 md:flex">
+                <a href="#duracion" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Duración</a>
+                <a href="#cancelacion" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Cancelación</a>
+                <a href="#requisitos" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Requisitos</a>
+                <a href="#mecanica" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Mecánica</a>
+                <a href="#premio" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Premio</a>
+                <a href="#reclamaciones" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Reclamos</a>
+            </nav>
+
+            <a href="#bases"
+               class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                Ver bases
+            </a>
         </div>
     </header>
 
-    <main class="container mx-auto px-6 py-12 max-w-4xl">
-        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl p-8 md:p-12 border-4 border-green-600">
-            
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">1. Organizador</h2>
-                <p>El sorteo es organizado por <strong>Central de Abastos (por sus siglas CDA)</strong>, de forma particular y sin ánimo de lucro. No está patrocinado, avalado ni administrado por ninguna red social o plataforma (como Instagram, Facebook, WhatsApp, Telegram, etc.) donde se difunda.</p>
-            </section>
+    <!-- ===================== HERO ===================== -->
+    <section id="top" class="relative overflow-hidden">
+        <div class="mx-auto max-w-4xl px-4 pb-10 pt-14 sm:px-6 md:pb-14 md:pt-20">
+            <div class="relative mx-auto max-w-3xl text-center">
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">2. Ámbito y duración</h2>
-                <ul class="list-disc pl-8 space-y-3">
-                    <li>El sorteo se realiza en <strong>Honduras</strong>.</li>
-                    <li>Fecha de inicio: <strong>16 de diciembre de 2025</strong>.</li>
-                    <li>Fecha de fin: <strong>23 de diciembre de 2025 a las 12 p.m.</strong>.</li>
-                    <li>Las participaciones recibidas fuera de este plazo no serán válidas.</li>
-                </ul>
-            </section>
+                <span aria-hidden="true" class="pointer-events-none absolute -left-4 top-0 hidden text-3xl opacity-70 animate-floaty sm:block">❄️</span>
+                <span aria-hidden="true" class="pointer-events-none absolute -right-2 top-16 hidden text-2xl opacity-60 animate-floaty [animation-delay:1.4s] sm:block">❄️</span>
+                <span aria-hidden="true" class="pointer-events-none absolute right-10 -bottom-2 hidden text-xl opacity-50 animate-floaty [animation-delay:2.2s] sm:block">🎁</span>
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">3. Participación gratuita</h2>
-                <p>La participación en el sorteo es <strong>completamente gratuita</strong>. No requiere compra ni pago alguno. Se trata de una promoción sin ánimo de lucro organizada por la comunidad/grupo.</p>
-            </section>
+                <span class="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-green-700">
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500"></span>
+                    Promoción gratuita · Honduras y extranjero (sujeto a disponibilidad)
+                </span>
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">4. Requisitos de participación</h2>
-                <ul class="list-disc pl-8 space-y-3">
-                    <li>Podrán participar personas físicas residentes en <strong>Honduras</strong>.</li>
-                    <li>Para participar, se debe completar el formulario oficial con: <strong>nombre completo</strong>, <strong>número de teléfono de contacto</strong> y <strong>número de DNI</strong> (obligatorio).</li>
-                    <li>Estos datos se solicitan exclusivamente por motivos de seguridad y validación, con el fin de verificar la identidad y evitar participaciones duplicadas o fraudulentas.</li>
-                    <li>Cada persona podrá participar un máximo de <strong>dos veces</strong>: una participación estándar y una extra (doble oportunidad) si introduce un código secreto válido que se comunicará después del anuncio del sorteo.</li>
-                    <li>No se permitirá más de dos participaciones por persona (verificado por DNI y/o teléfono). Las participaciones duplicadas serán descalificadas.</li>
-                </ul>
-            </section>
+                <h1 class="mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+                    Términos y Condiciones del
+                    <span class="bg-gradient-to-r from-red-600 via-red-500 to-green-600 bg-clip-text text-transparent">Sorteo Navideño</span>
+                </h1>
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">5. Menores de edad</h2>
-                <p>Si un menor de edad participa en el sorteo, lo hace aceptando expresamente estas bases legales y bajo su propia responsabilidad (o la de sus padres/tutores legales). El organizador no se responsabiliza de la participación de menores ni verifica la autorización parental.</p>
-            </section>
+                <p class="mx-auto mt-5 max-w-xl text-balance text-base text-slate-600 sm:text-lg">
+                    Organizado por <strong class="font-bold text-slate-900">Central de Abastos (CDA)</strong>.
+                    Participa gratis y gana <strong class="font-bold text-slate-900">L 250 en efectivo</strong>.
+                </p>
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">6. Exclusiones</h2>
-                <ul class="list-disc pl-8 space-y-3">
-                    <li>Administradores actuales del grupo/comunidad.</li>
-                    <li>Ex administradores.</li>
-                    <li>Amigos cercanos o familiares directos de los administradores.</li>
-                    <li>Personas que intenten fraude (cuentas falsas, datos falsos, etc.).</li>
-                </ul>
-                <p>El organizador se reserva el derecho a descalificar cualquier participación que considere fraudulenta o que incumpla estas bases.</p>
-            </section>
+                <p class="mt-3 text-xs font-semibold text-slate-400">
+                    Última actualización: jueves 17 de diciembre de 2026 · 2:40 p.m.
+                </p>
 
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">7. Mecánica del sorteo y selección de ganadores</h2>
-                <ul class="list-disc pl-8 space-y-3">
-                    <li>El sorteo se realizará <strong>en vivo mediante un stream</strong> en las redes sociales del grupo el día <strong>23 de diciembre de 2025</strong>, utilizando una herramienta certificada e imparcial (ej: Random.org, Wheel of Names o similar visible en pantalla), ponderando las participaciones dobles para quienes usen el código secreto válido.</li>
-                    <li>El enlace al stream en vivo se publicará con antelación en el grupo.</li>
-                    <li>Habrá <strong>2 ganadores</strong> y <strong>2 suplentes</strong> por si el ganador no responde.</li>
-                    <li>El ganador será contactado personalmente tras el stream para verificar datos y entregar el premio. Si no responde en <strong>48 horas</strong>, se pasará al suplente.</li>
-                </ul>
-            </section>
-
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">8. Premio</h2>
-                <p>El premio consiste en <strong>500 lempiras en efectivo</strong>.<br>
-                La entrega del premio se realizará mediante <strong>transferencia bancaria</strong> al número de cuenta que facilite el ganador o mediante <strong>retiro sin tarjeta</strong>.<br>
-                El ganador deberá proporcionar los datos necesarios para la entrega en un plazo máximo de <strong>48 horas</strong> tras ser contactado.<br>
-                El premio no es canjeable por otros bienes ni transferible a terceros. El organizador no se responsabiliza de posibles comisiones bancarias o impuestos asociados al premio (correspondiendo al ganador declarar, si procede, el ingreso según la normativa fiscal vigente).</p>
-            </section>
-
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">9. Protección de datos</h2>
-                <p>Los datos personales recogidos (nombre, teléfono, DNI y, en caso de ganar, datos bancarios) se usarán exclusivamente para gestionar el sorteo, verificar participaciones únicas, contactar al ganador y realizar la entrega del premio.<br>
-                Una vez finalizado el sorteo y entregado el premio, los datos se eliminarán en un plazo máximo de 30 días, salvo obligación legal de conservación.<br>
-                Los participantes pueden ejercer sus derechos de acceso, rectificación, supresión, etc., contactando al organizador.</p>
-            </section>
-
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">10. Aceptación de los términos y condiciones</h2>
-                <p>La participación en el sorteo implica la aceptación íntegra de estos términos y condiciones. El organizador se reserva el derecho a modificarlas si es necesario (comunicándolo públicamente).</p>
-            </section>
-
-            <section class="mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-300 pb-2">11. Exoneración de responsabilidad</h2>
-                <p>El organizador no se responsabiliza de errores técnicos en el formulario, problemas de conexión, incidencias bancarias ajenas o cualquier incidencia fuera de su control. Tampoco de la no entrega del premio por datos incorrectos facilitados por el participante.</p>
-            </section>
-
-            <div class="text-center mt-12">
-                <p class="text-2xl md:text-3xl font-bold text-green-700">¡Mucha suerte a todos y Feliz Navidad! 🎁✨</p>
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                    <a href="#bases"
+                       class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-600/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                        Leer las bases
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                        </svg>
+                    </a>
+                    <a href="#premio"
+                       class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                        Ver el premio
+                    </a>
+                </div>
             </div>
+        </div>
+
+        <!-- Datos rápidos -->
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 flex-none place-items-center rounded-xl bg-green-50 text-green-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fechas</p>
+                            <p class="text-sm font-extrabold text-slate-900">16 – 23 dic 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 flex-none place-items-center rounded-xl bg-red-50 text-red-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Premio</p>
+                            <p class="text-sm font-extrabold text-slate-900">L 250 en efectivo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 flex-none place-items-center rounded-xl bg-amber-50 text-amber-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ganadores</p>
+                            <p class="text-sm font-extrabold text-slate-900">2 + reroll</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 flex-none place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-5 w-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Costo</p>
+                            <p class="text-sm font-extrabold text-slate-900">100% gratis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <main id="bases" class="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6">
+        <div class="space-y-5">
+
+            <!-- 1 -->
+            <section id="organizador" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">1</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Organizador</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quién está detrás</p>
+                        </div>
+                    </header>
+                    <p class="text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        El sorteo es organizado por <strong class="font-bold text-slate-900">Central de Abastos (por sus siglas CDA)</strong>, de forma particular y sin ánimo de lucro. No está patrocinado, avalado ni administrado por ninguna red social o plataforma (como Instagram, Facebook, WhatsApp, Telegram, etc.) donde se difunda.
+                    </p>
+                </article>
+            </section>
+
+            <!-- 2 -->
+            <section id="duracion" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">2</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Ámbito y duración</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cuándo y dónde</p>
+                        </div>
+                    </header>
+                    <ul class="space-y-2.5 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>El sorteo es <strong class="font-bold text-slate-900">internacional, sujeto a disponibilidad</strong>. Pueden participar personas residentes en Honduras y en el extranjero; la participación internacional está sujeta a la disponibilidad de los medios de pago (PayPal) y a las restricciones aplicables.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Fecha de inicio: <strong class="font-bold text-slate-900">16 de diciembre de 2026</strong>.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Fecha de fin: <strong class="font-bold text-slate-900">23 de diciembre de 2026 a las 12 p.m.</strong></span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Las participaciones recibidas fuera de este plazo no serán válidas.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Última actualización de estas bases: <strong class="font-bold text-slate-900">jueves 17 de diciembre de 2026, 2:40 p.m.</strong></span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Los ganadores residentes en el extranjero recibirán su premio por <strong class="font-bold text-slate-900">PayPal</strong>, según lo indicado en la sección 10.</span>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- 3 -->
+            <section id="cancelacion" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-xl hover:shadow-red-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">3</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Cancelación, suspensión y fuerza mayor</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Si algo sale mal</p>
+                        </div>
+                    </header>
+                    <div class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>La administración se reserva el derecho de <strong class="font-bold text-slate-900">cancelar, suspender o modificar</strong> el sorteo por causas de fuerza mayor, fraudes generalizados, fallas técnicas, decisiones legales o cualquier circunstancia ajena a su control.</p>
+                        <p>En caso de cancelación o suspensión, se comunicará públicamente en los canales oficiales del grupo. La administración no será responsable por daños o perjuicios derivados de la cancelación.</p>
+                        <p>Si el sorteo ya se hubiera iniciado y se cancela, la administración podrá decidir si entrega los premios ya comprometidos o si los declara desiertos, sin obligación de compensación adicional.</p>
+                        <p class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                            <strong class="font-extrabold">Fuerza mayor:</strong> se incluyen, sin carácter limitativo, desastres naturales, cortes de energía, fallas de internet, bloqueos de plataformas, restricciones bancarias o cualquier evento que impida la realización normal del sorteo o la entrega del premio.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 4 -->
+            <section id="gratuita" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">4</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Participación gratuita y origen de los fondos</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sin costo</p>
+                        </div>
+                    </header>
+                    <p class="text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        La participación en el sorteo es <strong class="font-bold text-slate-900">completamente gratuita</strong>. No requiere compra ni pago alguno. Se trata de una promoción sin ánimo de lucro organizada por la comunidad/grupo.
+                    </p>
+                    <p class="mt-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        Los fondos del premio provienen de <strong class="font-bold text-slate-900">aportes de la comunidad y de los administradores</strong>. <strong class="font-bold text-slate-900">No se cobra derecho de admisión ni contribución alguna</strong> para participar.
+                    </p>
+                    <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-3.5 py-1.5 text-xs font-bold text-green-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        No necesitas comprar nada
+                    </div>
+                </article>
+            </section>
+
+            <!-- 5 -->
+            <section id="requisitos" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">5</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Requisitos de participación</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cómo participar</p>
+                        </div>
+                    </header>
+                    <ul class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Podrán participar personas físicas residentes en <strong class="font-bold text-slate-900">Honduras o en el extranjero, sujeto a disponibilidad</strong>.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Para participar, se debe completar el formulario oficial con: <strong class="font-bold text-slate-900">nombre completo</strong>, <strong class="font-bold text-slate-900">número de teléfono de contacto</strong> y los <strong class="font-bold text-slate-900">últimos 5 dígitos del DNI</strong> (obligatorio).</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Estos datos se solicitan exclusivamente por motivos de seguridad y validación, con el fin de verificar la identidad y evitar participaciones duplicadas o fraudulentas. <strong class="font-bold text-slate-900">No se solicita el DNI completo.</strong></span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Al completar el formulario, el participante debe marcar la <strong class="font-bold text-slate-900">casilla de aceptación de estas bases y del consentimiento para el tratamiento de sus datos</strong> conforme a la sección de Protección de datos.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Cada persona podrá participar un máximo de <strong class="font-bold text-slate-900">dos veces</strong>: una participación estándar y una extra (doble oportunidad) si introduce un código secreto válido que se comunicará después del anuncio del sorteo.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span><strong class="font-bold text-slate-900">La participación doble es exclusiva para quienes estén en el grupo de WhatsApp hasta el momento de la publicación del post donde se anuncie el código.</strong> Quienes no estén en el grupo en ese momento solo podrán optar por la participación estándar.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>No se permitirá más de dos participaciones por persona (verificado por los últimos 5 dígitos del DNI y/o teléfono). Las participaciones duplicadas serán descalificadas.</span>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- 6 -->
+            <section id="menores" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">6</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Menores de edad</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Importante</p>
+                        </div>
+                    </header>
+                    <div class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>Si un menor de edad participa en el sorteo, lo hace aceptando expresamente estas bases legales y bajo su propia responsabilidad (o la de sus padres/tutores legales). El organizador no verifica la autorización parental.</p>
+                        <p class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                            <strong class="font-extrabold">Entrega del premio a menor de edad:</strong> en caso de que un menor de edad resulte ganador, el premio <strong class="font-extrabold">se entregará a un adulto responsable</strong> (padre, madre o tutor legal) debidamente identificado. El adulto responsable deberá acreditar su relación con el menor y proporcionar los datos necesarios para la entrega en el plazo establecido.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 7 -->
+            <section id="exclusiones" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-xl hover:shadow-red-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">7</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Exclusiones</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quién no puede participar</p>
+                        </div>
+                    </header>
+                    <ul class="space-y-2.5 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                            <span>Administradores actuales del grupo/comunidad.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                            <span>Ex administradores.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                            <span>Amigos cercanos o familiares directos de los administradores.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                            <span>Personas que intenten fraude (cuentas falsas, datos falsos, etc.).</span>
+                        </li>
+                    </ul>
+                    <p class="mt-5 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
+                        El organizador se reserva el derecho a descalificar cualquier participación que considere fraudulenta o que incumpla estas bases, conforme al procedimiento antifraude de la sección 8.
+                    </p>
+                </article>
+            </section>
+
+            <!-- 8 -->
+            <section id="antifraude" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-xl hover:shadow-red-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">8</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Procedimiento antifraude</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Detección y sanción</p>
+                        </div>
+                    </header>
+                    <div class="space-y-4 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>La administración aplicará las siguientes medidas para detectar y sancionar posibles fraudes:</p>
+                        <ul class="space-y-2.5">
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                                <span><strong class="font-bold text-slate-900">Verificación de identidad y datos:</strong> revisión de coherencia entre nombre, teléfono y últimos 5 dígitos del DNI.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                                <span><strong class="font-bold text-slate-900">Detección de duplicados:</strong> cruce de participaciones por los últimos 5 dígitos del DNI y/o teléfono.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                                <span><strong class="font-bold text-slate-900">Revisión de cuentas falsas o datos inconsistentes:</strong> identificación de patrones anómalos, datos inventados o participaciones masivas desde un mismo origen.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                                <span><strong class="font-bold text-slate-900">Uso indebido del código secreto:</strong> verificación de que el código no haya sido compartido, filtrado o utilizado por terceros no autorizados.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-red-500"></span>
+                                <span><strong class="font-bold text-slate-900">Exclusividad de la participación doble:</strong> verificación de que quien use el código secreto estuviera en el grupo de WhatsApp al momento de la publicación del post correspondiente.</span>
+                            </li>
+                        </ul>
+
+                        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                            <p class="font-extrabold">Procedimiento:</p>
+                            <ol class="mt-2 list-decimal space-y-1.5 pl-5">
+                                <li>Si se detecta una posible irregularidad, la administración notificará al participante por el canal oficial (mensaje directo) para que aclare la situación.</li>
+                                <li>El participante tendrá un plazo de <strong>3 días hábiles</strong> para responder y aportar la documentación o aclaración correspondiente.</li>
+                                <li>Si no responde en el plazo o la aclaración no resulta satisfactoria, se confirmará la descalificación.</li>
+                                <li>En casos de fraude evidente (cuentas falsas, datos claramente inventados, uso indebido del código), la administración podrá descalificar de forma inmediata, sin perjuicio de notificar la decisión.</li>
+                                <li>Las decisiones quedarán registradas internamente para trazabilidad y transparencia.</li>
+                            </ol>
+                        </div>
+
+                        <p class="text-sm text-slate-500">La administración se reserva el derecho de descalificar cualquier participación que considere fraudulenta o que incumpla estas bases.</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 9 -->
+            <section id="mecanica" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">9</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Mecánica del sorteo y selección de ganadores</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cómo se elige al ganador</p>
+                        </div>
+                    </header>
+                    <ul class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>El sorteo se realizará <strong class="font-bold text-slate-900">en vivo mediante un stream</strong> en las redes sociales del grupo. <strong class="font-bold text-slate-900">La fecha y hora exactas del directo se comunicarán posteriormente mediante una publicación en el grupo.</strong> Se utilizará una herramienta certificada e imparcial (ej: Random.org, Wheel of Names o similar visible en pantalla), ponderando las participaciones dobles para quienes usen el código secreto válido (exclusivo para miembros del grupo de WhatsApp hasta el momento de la publicación del post, según la sección 5).</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>El enlace al stream en vivo se publicará con antelación en el grupo.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span><strong class="font-bold text-slate-900">Si por causas técnicas, de fuerza mayor o cualquier otra circunstancia no se pudiere realizar el stream en vivo</strong>, los ganadores se publicarán posteriormente en los canales oficiales del grupo mediante un <strong class="font-bold text-slate-900">comprobante de la plataforma utilizada</strong> para el sorteo (captura, registro o certificado de la herramienta).</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>Habrá <strong class="font-bold text-slate-900">2 ganadores</strong>. Si un ganador no responde en <strong class="font-bold text-slate-900">48 horas</strong>, se realizará un <strong class="font-bold text-slate-900">reroll</strong> (en vivo o, en su defecto, mediante comprobante de la plataforma) entre las participaciones válidas restantes para seleccionar al nuevo ganador.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>El proceso de reroll se repetirá las veces necesarias hasta que <strong class="font-bold text-slate-900">todos los premios sean entregados</strong>. Si un premio no es reclamado, se seguirá sorteando hasta agotar los premios disponibles.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                            <span>El ganador será contactado personalmente tras el stream para verificar datos y entregar el premio.</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-900">
+                        <p class="font-extrabold">Método de ponderación y auditoría:</p>
+                        <ul class="mt-2 list-disc space-y-1.5 pl-5">
+                            <li><strong class="font-extrabold">Método de ponderación:</strong> se realiza mediante el Excel del formulario. Los participantes con participación doble se agregan posteriormente al Excel, de modo que esa persona tendrá <strong class="font-extrabold">2 registros</strong> (uno por cada participación).</li>
+                            <li><strong class="font-extrabold">Auditoría:</strong> se realiza con el resultado que dé el sitio utilizado para el sorteo.</li>
+                        </ul>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 10 -->
+            <section id="premio" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">10</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Premio</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Qué se gana</p>
+                        </div>
+                    </header>
+
+                    <div class="flex flex-col gap-4 rounded-2xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-green-700">Premio</p>
+                            <p class="text-3xl font-black tracking-tight text-green-800">L 250 <span class="text-base font-bold text-green-600">en efectivo</span></p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 self-start rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-green-700 shadow-sm sm:self-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Transferencia, retiro sin tarjeta o PayPal
+                        </span>
+                    </div>
+
+                    <div class="mt-5 space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>La entrega del premio se realizará según el país de residencia del ganador:</p>
+                        <ul class="space-y-2">
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                                <span><strong class="font-bold text-slate-900">Ganadores en Honduras:</strong> transferencia bancaria al número de cuenta que facilite el ganador o retiro sin tarjeta por medio de <strong class="font-bold text-slate-900">BAC o Ficohsa</strong>, según lo que acuerde la administración con el ganador.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-green-600"></span>
+                                <span><strong class="font-bold text-slate-900">Ganadores en el extranjero:</strong> transferencia por <strong class="font-bold text-slate-900">PayPal</strong> a la cuenta que facilite el ganador, <strong class="font-bold text-slate-900">sujeto a disponibilidad</strong>.</span>
+                            </li>
+                        </ul>
+
+                        <p><strong class="font-bold text-slate-900">El ganador elige la modalidad de entrega</strong> dentro de las opciones disponibles según su país de residencia.</p>
+
+                        <p>El ganador deberá proporcionar los datos necesarios para la entrega en un plazo máximo de <strong class="font-bold text-slate-900">48 horas</strong> tras ser contactado.</p>
+
+                        <p>El premio no es canjeable por otros bienes ni transferible a terceros. El organizador no se responsabiliza de posibles comisiones bancarias o impuestos asociados al premio (correspondiendo al ganador declarar, si procede, el ingreso según la normativa fiscal vigente).</p>
+
+                        <p class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                            <strong class="font-extrabold">Retiro sin tarjeta:</strong> esta modalidad aplica únicamente a ganadores residentes en Honduras. Si el ganador elige esta modalidad, será el único responsable de que los fondos lleguen a sus manos y de proporcionar correctamente los datos requeridos. <strong class="font-extrabold">El código de retiro es personal e intransferible.</strong> La administración <strong class="font-extrabold">no repondrá el premio</strong> si el código se comparte, se filtra o se usa indebidamente, ni será responsable por errores, demoras, rechazos, retiros no realizados, datos incorrectos o cualquier incidencia posterior a la autorización/emisión del retiro.
+                        </p>
+
+                        <p class="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-relaxed text-sky-900">
+                            <strong class="font-extrabold">Pago por PayPal (ganadores en el extranjero):</strong> el monto se enviará en dólares estadounidenses o en la moneda que permita PayPal. <strong class="font-extrabold">El ganador recibirá el monto neto después de las comisiones de PayPal</strong>; la administración no cubre dichas comisiones ni diferencias por tipo de cambio. <strong class="font-extrabold">Los fondos podrían quedar retenidos temporalmente por políticas de PayPal</strong> (verificación de cuenta, revisión de seguridad, límites de recepción), lo cual está fuera del control de la administración. La administración no será responsable por retenciones, demoras, cargos o incidencias aplicadas por PayPal. El pago por PayPal está sujeto a disponibilidad.
+                        </p>
+
+                        <p class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
+                            <strong class="font-extrabold">Premio no reclamado:</strong> si el ganador no responde o no reclama el premio en el plazo establecido, se realizará un nuevo reroll en vivo y se seguirá sorteando hasta que <strong class="font-extrabold">todos los premios sean entregados</strong>.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 11 -->
+            <section id="datos" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">11</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Protección de datos y consentimiento</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tu privacidad</p>
+                        </div>
+                    </header>
+
+                    <div class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p><strong class="font-bold text-slate-900">Datos recogidos:</strong> nombre completo, número de teléfono de contacto, <strong class="font-bold text-slate-900">últimos 5 dígitos del DNI</strong> y, en caso de ganar, datos bancarios o de PayPal para la entrega del premio. <strong class="font-bold text-slate-900">No se solicita el DNI completo.</strong></p>
+
+                        <p><strong class="font-bold text-slate-900">Responsable del tratamiento:</strong> la administración de Central de Abastos (CDA).</p>
+
+                        <p><strong class="font-bold text-slate-900">Finalidad:</strong> los datos se usarán exclusivamente para gestionar el sorteo, verificar participaciones únicas, contactar al ganador y realizar la entrega del premio.</p>
+
+                        <p><strong class="font-bold text-slate-900">Consentimiento:</strong> al completar el formulario y marcar la casilla de aceptación, el participante consiente expresamente el tratamiento de sus datos conforme a esta sección. Sin este consentimiento, la participación no será válida.</p>
+
+                        <p><strong class="font-bold text-slate-900">Conservación:</strong> una vez finalizado el sorteo y entregado el premio, los datos se eliminarán en un plazo máximo de 30 días, salvo obligación legal de conservación.</p>
+
+                        <p><strong class="font-bold text-slate-900">Difusión:</strong> únicamente se difundirá el <strong class="font-bold text-slate-900">nombre del ganador como prueba permanente</strong>, mostrándose en el stream y al momento de hacer la entrega del premio. No se publicarán el DNI, el teléfono ni los datos bancarios o de PayPal.</p>
+
+                        <p><strong class="font-bold text-slate-900">Derechos:</strong> los participantes pueden ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad contactando a la administración mediante <strong class="font-bold text-slate-900">mensaje directo</strong> por los canales oficiales del grupo.</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 12 -->
+            <section id="aceptacion" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">12</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Aceptación de los términos y condiciones</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Al participar</p>
+                        </div>
+                    </header>
+                    <div class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>La participación en el sorteo implica la aceptación íntegra de estos términos y condiciones. En el formulario oficial se incluirá una <strong class="font-bold text-slate-900">casilla de aceptación obligatoria</strong> que el participante deberá marcar para poder enviar su participación.</p>
+                        <p>La administración registrará la fecha y hora de aceptación para fines de trazabilidad.</p>
+                        <p>El organizador se reserva el derecho a modificar estas bases si es necesario, comunicándolo públicamente y actualizando la fecha de última actualización.</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 13 -->
+            <section id="reclamaciones" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">13</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Canal de reclamaciones</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cómo contactar</p>
+                        </div>
+                    </header>
+                    <div class="space-y-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        <p>Para consultas, reclamaciones, ejercicio de derechos sobre datos personales o cualquier incidencia relacionada con el sorteo, el participante puede contactar a la administración mediante <strong class="font-bold text-slate-900">mensaje directo</strong> por los canales oficiales del grupo.</p>
+                        <p>La administración responderá en un plazo máximo de <strong class="font-bold text-slate-900">3 días hábiles</strong>.</p>
+                        <p>Se recomienda conservar el mensaje enviado como comprobante de la reclamación.</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 14 -->
+            <section id="exoneracion" class="scroll-mt-24">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-xl hover:shadow-green-900/5 sm:p-8">
+                    <header class="mb-5 flex items-center gap-4">
+                        <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-gradient-to-br from-red-600 to-red-700 text-lg font-black text-white shadow-lg shadow-red-600/25">14</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Exoneración de responsabilidad</h2>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Responsabilidad</p>
+                        </div>
+                    </header>
+                    <p class="text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                        El organizador no se responsabiliza de errores técnicos en el formulario, problemas de conexión, incidencias bancarias ajenas o cualquier incidencia fuera de su control. Tampoco de la no entrega del premio por datos incorrectos facilitados por el participante, ni por incidencias derivadas del retiro sin tarjeta una vez autorizado o emitido, ni por el uso indebido del código de retiro por parte del ganador o de terceros. Respecto a pagos por PayPal, la administración no se responsabiliza por comisiones, diferencias de tipo de cambio, retenciones temporales de fondos, demoras, rechazos o cualquier incidencia derivada de las políticas o del funcionamiento de PayPal. Tampoco se responsabiliza por la imposibilidad de realizar el stream en vivo, en cuyo caso se aplicará lo previsto en la sección 9 (publicación posterior de ganadores mediante comprobante de la plataforma).
+                    </p>
+                </article>
+            </section>
+
+        </div>
+
+        <!-- Cierre festivo -->
+        <div class="mt-10 rounded-3xl border border-green-200 bg-gradient-to-br from-white to-green-50 p-8 text-center shadow-sm">
+            <p class="text-2xl font-black tracking-tight text-green-700 sm:text-3xl">¡Mucha suerte a todos y Feliz Navidad! 🎁✨</p>
+            <p class="mt-2 text-sm font-semibold text-slate-500">Gracias por participar en el sorteo de CDA</p>
         </div>
     </main>
 
-    <footer class="bg-gradient-to-r from-green-700 via-green-600 to-red-700 text-white py-8 mt-16">
-        <div class="container mx-auto px-6 text-center">
-            <p class="text-lg">© 2025 Central de Abastos (CDA)</p>
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="relative mt-16 overflow-hidden bg-slate-900 text-slate-300">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 via-amber-400 to-green-600"></div>
+        <div class="absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-green-500/20 blur-3xl"></div>
+        <div class="relative mx-auto max-w-5xl px-4 py-10 text-center sm:px-6">
+            <p class="text-lg font-extrabold text-white">Central de Abastos (CDA)</p>
+            <p class="mt-1 text-sm text-slate-400">© 2026 · Sorteo Navideño · Internacional (sujeto a disponibilidad)</p>
+            <p class="mt-1 text-xs text-slate-500">Última actualización: jueves 17 de diciembre de 2026 · 2:40 p.m.</p>
+            <p class="mt-4 text-xs text-slate-500">Promoción sin ánimo de lucro. No patrocinada ni avalada por redes sociales.</p>
         </div>
     </footer>
+
 </body>
 </html>
